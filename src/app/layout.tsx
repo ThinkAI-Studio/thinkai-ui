@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { RadiusProvider } from "@/components/theme/RadiusProvider";
+import { safeJsonLd } from "@/lib/security";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,25 +19,25 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#111315",
+  themeColor: "#030305",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ui.thinkai.studio"),
+  metadataBase: new URL("https://ui.thinkai.id.vn"),
   title: {
-    default: "ThinkAI UI — 0px Sharp Architectural UI Registry",
+    default: "ThinkAI UI - Precision Component Registry",
     template: "%s | ThinkAI UI",
   },
   description:
-    "An infrastructure-grade, copy-pasteable UI component registry for Next.js 16 and React 19. Crafted with 0px sharp architectural geometry, obsidian monochromatic depth, and precision motion physics.",
+    "An infrastructure-grade, copy-pasteable UI component registry for Next.js 16 and React 19. Crafted with concentric 12px geometry, obsidian ocean depth, and precision motion physics.",
   keywords: [
     "thinkai-ui",
     "ui registry",
     "design system",
-    "zero radius",
+    "concentric geometry",
     "architectural ui",
     "nextjs 16",
     "react 19",
@@ -56,10 +57,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ui.thinkai.studio",
-    title: "ThinkAI UI — 0px Sharp Architectural UI Registry",
+    url: "https://ui.thinkai.id.vn",
+    title: "ThinkAI UI - Precision Component Registry",
     description:
-      "Infrastructure-grade UI primitives built for technical luxury. 0px border-radius, obsidian depth, and precision motion physics.",
+      "Infrastructure-grade UI primitives built for technical luxury. Concentric 12px geometry, obsidian depth, and precision motion physics.",
     siteName: "ThinkAI UI",
     images: [
       {
@@ -72,9 +73,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ThinkAI UI — 0px Sharp Architectural UI Registry",
+    title: "ThinkAI UI - Precision Component Registry",
     description:
-      "Infrastructure-grade UI primitives with 0px sharp architectural geometry and obsidian monochromatic depth.",
+      "Infrastructure-grade UI primitives with concentric 12px geometry and obsidian ocean depth.",
     images: ["/og.png"],
     creator: "@bnhminh1010",
   },
@@ -101,9 +102,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://ui.thinkai.studio/#software",
+      "@id": "https://ui.thinkai.id.vn/#software",
       "name": "ThinkAI UI",
-      "description": "0px sharp architectural UI registry and component library for Next.js 16 and React 19.",
+      "description": "Precision architectural UI registry and component library for Next.js 16 and React 19.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All",
       "offers": {
@@ -120,13 +121,13 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://ui.thinkai.studio/#website",
-      "url": "https://ui.thinkai.studio",
+      "@id": "https://ui.thinkai.id.vn/#website",
+      "url": "https://ui.thinkai.id.vn",
       "name": "ThinkAI UI Registry",
       "publisher": {
         "@type": "Organization",
         "name": "ThinkAI Studio",
-        "url": "https://thinkai.studio",
+        "url": "https://thinkai.id.vn",
       },
     },
   ],
@@ -146,7 +147,7 @@ export default function RootLayout({
         <script
           id="thinkai-jsonld"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
         <ThemeProvider>
           <RadiusProvider>

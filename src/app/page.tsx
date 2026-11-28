@@ -31,7 +31,7 @@ export default function HomePage() {
         onOpenCommandMenu={() => setCommandMenuOpen(true)}
       />
 
-      <main className="flex-1 pb-24 md:pb-0">
+      <main className="flex-1 pb-24 md:pb-0 tai-container-lines">
         {/* 02 · Asymmetrical Hero: Left-aligned narrative + Right continuous live UI ticker */}
         <HomeHeroAsymmetric />
 

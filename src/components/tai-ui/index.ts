@@ -15,3 +15,4 @@ export * from "./SmoothScroll";
 export * from "./NumberFlow";
 export * from "./DrawUnderline";
 export * from "./ProgressiveBlur";
+export * from "./SpotlightCard";

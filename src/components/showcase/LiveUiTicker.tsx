@@ -186,13 +186,13 @@ export function LiveUiTicker() {
   ];
 
   return (
-    <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] select-none">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full group">
+    <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)] [perspective:1650px] select-none">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full group [transform-style:preserve-3d]">
         <div className="flex flex-col gap-4 animate-marquee-up group-hover:[animation-play-state:paused]">
           {track1.concat(track1).map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
-              className="bg-tai-card border border-tai-border hover:border-tai-accent transition-all shadow-md flex flex-col justify-between"
+              className="bg-tai-card border border-tai-border hover:border-tai-accent transition-all tai-micro-bevel rounded-[var(--tai-radius-md)] overflow-hidden flex flex-col justify-between"
             >
               <div className="px-3.5 py-2 border-b border-tai-border bg-tai-sheet flex items-center justify-between font-mono text-[11px]">
                 <div className="flex items-center gap-1.5 text-tai-text">
@@ -218,7 +218,7 @@ export function LiveUiTicker() {
           {track2.concat(track2).map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
-              className="bg-tai-card border border-tai-border hover:border-tai-accent transition-all shadow-md flex flex-col justify-between"
+              className="bg-tai-card border border-tai-border hover:border-tai-accent transition-all tai-micro-bevel rounded-[var(--tai-radius-md)] overflow-hidden flex flex-col justify-between"
             >
               <div className="px-3.5 py-2 border-b border-tai-border bg-tai-sheet flex items-center justify-between font-mono text-[11px]">
                 <div className="flex items-center gap-1.5 text-tai-text">
